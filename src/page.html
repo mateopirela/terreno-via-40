@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Terreno Vía 40, Barranquilla</title>
+<style>
+html,body,#map{margin:0;height:100%;overflow:hidden;background:#1a2226}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.labels{position:absolute!important;top:0;left:0;pointer-events:none}
+.lot{text-align:center;text-shadow:0 1px 6px #000,0 0 3px #000;line-height:1.2}.lot b{display:block;font-size:20px}.lot span{font-size:14px}
+.dim{font-size:12px;font-weight:600;background:#10181be0;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.place{font-size:14px;font-style:italic;text-shadow:0 1px 5px #000,0 0 3px #000}
+#info{position:absolute;top:16px;left:16px;background:#10181be6;padding:12px 16px;border-radius:8px;pointer-events:none}
+h1{font-size:17px;margin:0 0 3px}#info p{margin:0;font-size:14px;color:#d3dde0}
+#z{position:absolute;right:16px;top:16px;display:grid;background:#10181be6;border-radius:8px;overflow:hidden}
+#z button{width:48px;height:48px;font-size:26px;line-height:1}#z button+button{border-top:1px solid #ffffff26}
+#bar{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#10181be6;padding:6px;border-radius:8px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 13px;color:#fff;background:none;border:0;border-radius:5px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff1f}button[aria-pressed=true]{background:#ffd23f;color:#17150a}button:focus-visible{outline:2px solid #ffd23f;outline-offset:-2px}
+#z svg{display:block;margin:auto;transition:transform .1s linear}
+#hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#10181be6;padding:7px 12px;border-radius:6px;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s}#hint.off{opacity:0}
+#src{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none;text-align:right}
+#load{position:absolute;inset:0;display:grid;place-content:center;background:#1a2226;font-size:16px}
+@media(max-width:640px){#bar{display:grid;grid-template-columns:repeat(3,1fr);width:calc(100vw - 32px);box-sizing:border-box;bottom:40px}.lot b{font-size:17px}#src{left:8px;font-size:10px}#info{max-width:calc(100vw - 130px)}#bar{bottom:44px}#hint{bottom:156px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 48px)}#src{line-height:1.25}h1{font-size:15px}}
+</style></head><body><div id="map"></div>
+<div id="info"><h1>Terreno Vía 40, Barranquilla</h1><p>2 lotes juntos, 16.347 m²</p></div>
+<div id="z"><button id="in" aria-label="Acercar">+</button><button id="out" aria-label="Alejar">−</button><button id="north" aria-label="Orientar al norte"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l5 10H7z" fill="#ff5a4d"/><path d="M12 22l-5-10h10z" fill="#fff"/></svg></button></div>
+<div id="bar"><button data-v="all">Todo</button><button data-v="l1">Lote 1</button><button data-v="l2">Lote 2</button><button data-v="walk">A pie</button><button id="spin" aria-pressed="false">Girar</button></div>
+<div id="src">Imagen: Esri, Maxar, Earthstar Geographics. Linderos: Catastro de Barranquilla. Árboles aproximados.</div>
+<div id="hint">Arrastra para mover · rueda para acercar · clic derecho o Ctrl + arrastrar para girar</div>
+<div id="load">Cargando el terreno…</div>
+<script>__JS__</script></body></html>
