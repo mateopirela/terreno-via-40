@@ -68,6 +68,8 @@ kbd{font:inherit;font-size:11.5px;padding:1px 6px;border-radius:5px;background:v
 .lot{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:999px;background:#fff;color:var(--ink);white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(15,23,42,.1),0 6px 16px rgba(15,23,42,.22)}
 .lot i{width:11px;height:11px;border-radius:4px}.l1 i{background:var(--l1)}.l2 i{background:var(--l2)}.lot b{font-weight:650}.lot span{color:#475569}
 .dim{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.95);color:#334155;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(15,23,42,.25)}
+.place{font-size:13px;font-style:italic;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6);white-space:nowrap}
+.ctx #scale{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}.ctx #scale i{border-color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}.ctx #src{color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .mdim{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(15,23,42,.3)}
 .mdot{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid #fff}
 .clean .card,.clean #scale,.clean #src,.clean #toast{display:none!important}
@@ -76,7 +78,7 @@ kbd{font:inherit;font-size:11.5px;padding:1px 6px;border-radius:5px;background:v
 #panel{top:8px;left:8px;right:72px;width:auto;max-height:calc(100% - 150px);padding:14px 14px 4px;border-radius:16px}h1{font-size:16px}.stat{margin:8px 0 10px}.stat b{font-size:24px}
 .lots{grid-template-columns:1fr 1fr}.lotrow{height:auto;padding:9px 10px;flex-wrap:wrap;gap:2px 7px}.lotrow b{flex:none}.lotrow span{flex-basis:100%;font-size:13px}.lotrow svg{display:none}
 table{font-size:12px}th,td{padding:7px 2px}td small{font-size:10.5px}
-#tools{top:8px;right:8px}#views{bottom:24px}#views button{padding:0 14px}#scale{left:14px;bottom:86px}#src{left:8px;right:8px;bottom:5px;text-align:center;font-size:10.5px}
+#tools{top:8px;right:8px}#views{bottom:24px}#views button{padding:0 14px}#scale{left:14px;bottom:86px}#src{left:8px;right:8px;bottom:4px;text-align:center;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mbar{top:auto;bottom:116px;left:8px;right:8px;transform:none;flex-wrap:wrap;white-space:normal;border-radius:18px;padding:8px 8px 8px 14px}#minfo{flex:1 1 55%}#help{top:8px;left:8px;right:72px;width:auto}#toast{bottom:86px;width:max-content;max-width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div id="map"></div>
@@ -93,9 +95,9 @@ table{font-size:12px}th,td{padding:7px 2px}td small{font-size:10.5px}
 <tr><th scope="row">Vía 40 frontage</th><td data-l="31.8"></td><td data-l="17"></td><td data-l="48.8"></td></tr>
 <tr><th scope="row">Rear width</th><td data-l="21.5"></td><td data-l="40"></td><td data-l="61.5"></td></tr>
 <tr><th scope="row">Depth</th><td data-r="292,300"></td><td data-r="261,300"></td><td data-l="300"></td></tr></tbody></table>
-<h2 id="hl">Show</h2><div class="chips" role="group" aria-labelledby="hl"><button class="chip" data-layer="bnd" aria-pressed="true">Boundaries</button><button class="chip" data-layer="dims" aria-pressed="true">Dimensions</button><button class="chip" data-layer="labels" aria-pressed="true">Labels</button><button class="chip" data-layer="veg" aria-pressed="true">Trees</button></div>
+<h2 id="hl">Show</h2><div class="chips" role="group" aria-labelledby="hl"><button class="chip" data-layer="bnd" aria-pressed="true">Boundaries</button><button class="chip" data-layer="dims" aria-pressed="true">Dimensions</button><button class="chip" data-layer="labels" aria-pressed="true">Labels</button><button class="chip" data-layer="veg" aria-pressed="true">Trees</button><button class="chip" data-layer="ctx" aria-pressed="true">Surroundings</button></div>
 <h2 id="hu">Units</h2><div class="chips" role="group" aria-labelledby="hu"><button class="chip" data-unit="m" aria-pressed="true">Metric</button><button class="chip" data-unit="ft" aria-pressed="false">Imperial</button></div>
-<p class="note">Areas from the lot data sheets. Dimensions measured on the Barranquilla cadastral outline. Rear width is the side facing the Malecón. Tree positions are approximate. Not a survey.</p>
+<p class="note">Areas from the lot data sheets. Dimensions measured on the Barranquilla cadastral outline. Rear width is the side facing the Malecón. Tree positions and building heights are approximate. Not a survey.</p>
 </div></aside>
 <div id="tools" class="card" role="toolbar" aria-label="Map tools" aria-orientation="vertical">
 <button id="in" aria-label="Zoom in" title="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
@@ -112,7 +114,7 @@ table{font-size:12px}th,td{padding:7px 2px}td small{font-size:10.5px}
 <div id="mbar" class="card" hidden><b id="mtotal"></b><span id="minfo"></span><button id="mundo">Undo</button><button id="mclear">Clear</button><button id="mdone">Done</button></div>
 <nav id="views" class="card" aria-label="Views"><button data-v="overview" aria-pressed="false">Overview</button><button data-v="plan" aria-pressed="false">Top</button><button data-v="ground" aria-pressed="false">Ground</button><div class="sep"></div><button id="spin" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-2.200-4.600M16 3.500v3.200h-3.200"/></svg>Rotate</button></nav>
 <div id="scale" aria-hidden="true"><span></span><i></i></div>
-<div id="src">Imagery © Esri, Maxar, Earthstar Geographics</div>
+<div id="src">Imagery © Esri, Maxar, Earthstar Geographics · Parcels and buildings: Barranquilla cadastre</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="load">Loading the site…</div>
 <script>__JS__</script></body></html>
